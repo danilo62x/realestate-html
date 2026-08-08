@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    const INFO = [
+      { icon: 'map-pin', key: 'address' },
+      { icon: 'phone', key: 'phone' },
+      { icon: 'mail', key: 'email' },
+      { icon: 'clock', key: 'hours' },
+    ];
+
+    function contactForm() {
+      const t = UI.t, icon = UI.icon;
+      const ctrl = 'h-11 w-full rounded-lg border border-themed bg-card-bg px-3 text-sm text-body focus-ring surface-card';
+      return (
+        '<form data-contact class="space-y-4">' +
+        '<div class="grid gap-4 sm:grid-cols-2">' +
+        '<div><label class="mb-1.5 block text-sm font-medium text-heading">' + t('contactForm.name') + '</label><input name="name" required placeholder="Maria Silva" class="' + ctrl + '"/></div>' +
+        '<div><label class="mb-1.5 block text-sm font-medium text-heading">' + t('contactForm.phone') + '</label><input name="phone" required placeholder="+55 11 90000-0000" class="' + ctrl + '"/></div>' +
+        '</div>' +
+        '<div><label class="mb-1.5 block text-sm font-medium text-heading">' + t('contactForm.email') + '</label><input name="email" type="email" required placeholder="maria@email.com" class="' + ctrl + '"/></div>' +
+        '<div><label class="mb-1.5 block text-sm font-medium text-heading">' + t('contactForm.message') + '</label><textarea name="message" rows="4" class="w-full rounded-lg border border-themed bg-card-bg px-3 py-2 text-sm text-body focus-ring surface-card"></textarea></div>' +
+        '<button type="submit" class="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 text-sm font-medium text-white transition hover:bg-brand-600">' + icon('mail', { size: 18 }) + ' ' + t('contactForm.send') + '</button>' +
+        '</form>'
+      );
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const infoList = INFO.map((i) =>
+        '<li class="flex items-start gap-3"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-500 dark:bg-brand-500/15">' + icon(i.icon, { size: 18 }) + '</span><div><p class="text-sm font-medium text-heading">' + t('contact.' + i.key) + '</p><p class="text-sm text-muted">' + t('contact.' + i.key + 'Value') + '</p></div></li>'
+      ).join('');
+
+      document.getElementById('tx-main').innerHTML =
+        '<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">' +
+        '<div class="text-center"><h1 class="text-2xl font-bold text-heading sm:text-3xl">' + t('contact.title') + '</h1><p class="mt-2 text-muted">' + t('contact.subtitle') + '</p></div>' +
+        '<div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1.2fr]">' +
+        '<div class="space-y-6"><div class="surface-card rounded-2xl border p-6"><h2 class="text-lg font-semibold text-heading">' + t('contact.infoTitle') + '</h2><ul class="mt-5 space-y-4">' + infoList + '</ul></div>' +
+        UI.mapPlaceholder({ property: Re.get().properties[0], height: 260 }) + '</div>' +
+        '<div class="surface-card rounded-2xl border p-6"><h2 class="text-lg font-semibold text-heading">' + t('contact.formTitle') + '</h2><div class="mt-5">' + contactForm() + '</div></div>' +
+        '</div></div>';
+
+      const form = document.querySelector('[data-contact]');
+      if (form) form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.name.value.trim() || !form.email.value.trim() || !form.phone.value.trim()) { UI.notify(UI.t('contactForm.errors.name'), 'error'); return; }
+        Re.addLead({ name: form.name.value, email: form.email.value, phone: form.phone.value, propertyId: null, status: 'novo', source: 'leadSources.site', message: form.message.value });
+        UI.notify(UI.t('contactForm.success'), 'success');
+        form.reset();
+      });
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

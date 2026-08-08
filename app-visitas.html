@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    const STATUS_COLOR = { agendada: 'warning', confirmada: 'brand', realizada: 'success', cancelada: 'error' };
+    const ui = { view: 'list', cursor: new Date(2026, 4, 1), selectedDay: null };
+
+    function ymd(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function visitRow(v) {
+      const t = UI.t, st = Re.get();
+      const prop = Query.propertyById(st.properties, v.propertyId);
+      const lead = Query.leadById(st.leads, v.leadId);
+      const d = new Date(v.datetime);
+      const month = d.toLocaleDateString(UI.lang(), { month: 'short' });
+      const actions = (v.status === 'agendada' || v.status === 'confirmada')
+        ? '<div class="flex gap-2">' + (v.status === 'agendada' ? '<button type="button" data-confirm="' + v.id + '" class="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-600">' + t('visits.confirm') + '</button>' : '') + '<button type="button" data-cancel="' + v.id + '" class="rounded-lg border border-themed px-3 py-1.5 text-xs font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + t('visits.cancel') + '</button></div>'
+        : '';
+      return (
+        '<div class="surface-card flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center">' +
+        '<div class="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400"><span class="text-xs font-medium">' + month + '</span><span class="text-lg font-bold leading-none">' + d.getDate() + '</span></div>' +
+        '<div class="min-w-0 flex-1"><p class="truncate font-medium text-heading">' + (prop ? prop.title : '') + '</p><p class="text-sm text-muted">' + t('visits.withLead', { name: lead ? lead.name : '' }) + ' · ' + t('visits.at', { time: UI.fmtTime(v.datetime) }) + '</p></div>' +
+        UI.badge(t('visitStatuses.' + v.status), STATUS_COLOR[v.status], { dot: true }) + actions + '</div>'
+      );
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Re.get();
+      const sorted = [...st.visits].sort((a, b) => +new Date(a.datetime) - +new Date(b.datetime));
+      const byDay = {};
+      st.visits.forEach((v) => { const k = v.datetime.slice(0, 10); (byDay[k] = byDay[k] || []).push(v); });
+
+      const toggle =
+        '<div class="flex items-center rounded-lg border border-themed p-1">' +
+        '<button type="button" data-view="list" class="flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium ' + (ui.view === 'list' ? 'bg-brand-500 text-white' : 'text-body') + '">' + icon('file-text', { size: 15 }) + ' ' + t('visits.listView') + '</button>' +
+        '<button type="button" data-view="calendar" class="flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium ' + (ui.view === 'calendar' ? 'bg-brand-500 text-white' : 'text-body') + '">' + icon('calendar', { size: 15 }) + ' ' + t('visits.calendarView') + '</button></div>';
+
+      let content;
+      if (ui.view === 'list') {
+        content = sorted.length === 0 ? UI.emptyState({ icon: 'calendar', title: t('visits.empty') }) : '<div class="space-y-3">' + sorted.map((v) => visitRow(v)).join('') + '</div>';
+      } else {
+        const year = ui.cursor.getFullYear(), month = ui.cursor.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const weekdays = UI.tArr('visits.weekdays');
+        const cells = [];
+        for (let i = 0; i < firstDay; i++) cells.push(null);
+        for (let d = 1; d <= daysInMonth; d++) cells.push(d);
+        const weekRow = weekdays.map((w) => '<div class="py-1">' + w + '</div>').join('');
+        const dayCells = cells.map((d) => {
+          if (d === null) return '<div></div>';
+          const key = ymd(new Date(year, month, d));
+          const dayVisits = byDay[key] || [];
+          const active = ui.selectedDay === key;
+          return '<button type="button" data-day="' + key + '" class="flex aspect-square flex-col items-center justify-center rounded-lg border text-sm transition ' + (active ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/15' : 'border-transparent hover:border-themed') + '"><span class="font-medium ' + (dayVisits.length ? 'text-heading' : 'text-muted') + '">' + d + '</span>' + (dayVisits.length ? '<span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-brand-500"></span>' : '') + '</button>';
+        }).join('');
+
+        const sideList = (ui.selectedDay ? (byDay[ui.selectedDay] || []) : sorted.slice(0, 4));
+        const sideBody = sideList.length === 0
+          ? '<p class="text-sm text-muted">' + t('visits.empty') + '</p>'
+          : sideList.map((v) => {
+              const prop = Query.propertyById(st.properties, v.propertyId);
+              const lead = Query.leadById(st.leads, v.leadId);
+              return '<div class="rounded-xl border border-themed p-3"><div class="flex items-center justify-between"><p class="text-sm font-medium text-heading line-clamp-1">' + (prop ? prop.title : '') + '</p>' + UI.badge(t('visitStatuses.' + v.status), STATUS_COLOR[v.status]) + '</div><p class="mt-1 text-xs text-muted">' + (lead ? lead.name : '') + ' · ' + UI.fmtTime(v.datetime) + '</p></div>';
+            }).join('');
+
+        content =
+          '<div class="grid gap-5 lg:grid-cols-[1fr_360px]">' +
+          '<div class="surface-card rounded-2xl border p-5"><div class="mb-4 flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + ui.cursor.toLocaleDateString(UI.lang(), { month: 'long', year: 'numeric' }) + '</h3><div class="flex gap-1"><button type="button" data-prev-month class="flex h-8 w-8 items-center justify-center rounded-lg border border-themed text-body">' + icon('chevron-left', { size: 16 }) + '</button><button type="button" data-next-month class="flex h-8 w-8 items-center justify-center rounded-lg border border-themed text-body">' + icon('chevron-right', { size: 16 }) + '</button></div></div>' +
+          '<div class="grid grid-cols-7 gap-1 text-center text-xs font-medium text-muted">' + weekRow + '</div><div class="mt-1 grid grid-cols-7 gap-1">' + dayCells + '</div></div>' +
+          '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + (ui.selectedDay ? UI.fmtDate(ui.selectedDay) : t('visits.upcoming')) + '</h3><div class="mt-4 space-y-3">' + sideBody + '</div></div></div>';
+      }
+
+      document.getElementById('page').innerHTML = UI.pageHeader({ title: t('visits.title'), subtitle: t('visits.subtitle'), action: toggle }) + content;
+
+      const page = document.getElementById('page');
+      page.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { ui.view = b.getAttribute('data-view'); window.renderPage(); }));
+      page.querySelectorAll('[data-confirm]').forEach((b) => b.addEventListener('click', () => { Re.updateVisitStatus(Number(b.getAttribute('data-confirm')), 'confirmada'); UI.notify(UI.t('visits.confirmed'), 'success'); window.renderPage(); }));
+      page.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => { Re.updateVisitStatus(Number(b.getAttribute('data-cancel')), 'cancelada'); UI.notify(UI.t('visits.canceled'), 'success'); window.renderPage(); }));
+      page.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { ui.selectedDay = b.getAttribute('data-day'); window.renderPage(); }));
+      const prev = page.querySelector('[data-prev-month]');
+      if (prev) prev.addEventListener('click', () => { ui.cursor = new Date(ui.cursor.getFullYear(), ui.cursor.getMonth() - 1, 1); window.renderPage(); });
+      const next = page.querySelector('[data-next-month]');
+      if (next) next.addEventListener('click', () => { ui.cursor = new Date(ui.cursor.getFullYear(), ui.cursor.getMonth() + 1, 1); window.renderPage(); });
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let charts = [];
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const st = Re.get();
+      const user = Auth.getUser();
+      const m = Query.computeMetrics(st.properties, st.leads, st.visits);
+
+      const recentLeads = [...st.leads].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, 5);
+      const upcomingVisits = [...st.visits].filter((v) => v.status === 'agendada' || v.status === 'confirmada').sort((a, b) => +new Date(a.datetime) - +new Date(b.datetime)).slice(0, 4);
+      const featured = st.properties.filter((p) => p.featured).slice(0, 3);
+
+      const kpis =
+        UI.kpiCard({ title: t('dashboard.kpis.activeProperties'), value: m.activeProperties, icon: 'building', accent: 'brand', trend: 'up', trendValue: '6%' }) +
+        UI.kpiCard({ title: t('dashboard.kpis.newLeads'), value: m.newLeads, icon: 'users', accent: 'info', trend: 'up', trendValue: '14%' }) +
+        UI.kpiCard({ title: t('dashboard.kpis.scheduledVisits'), value: m.scheduledVisits, icon: 'calendar', accent: 'warning' }) +
+        UI.kpiCard({ title: t('dashboard.kpis.totalViews'), value: UI.fmtCompact(m.totalViews), icon: 'eye', accent: 'success', trend: 'up', trendValue: '9%' });
+
+      const leadColor = (s) => s === 'novo' ? 'warning' : s === 'fechado' ? 'success' : 'gray';
+      const leadList = recentLeads.length
+        ? '<ul class="mt-4 divide-themed">' + recentLeads.map((l) => {
+            const prop = Query.propertyById(st.properties, l.propertyId);
+            return '<li class="flex items-center gap-3 py-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500 dark:bg-brand-500/15">' + icon('user', { size: 16 }) + '</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-heading">' + l.name + '</p><p class="truncate text-xs text-muted">' + (prop ? prop.title : t('leads.drawer.noProperty')) + '</p></div>' + UI.badge(t('leadStatuses.' + l.status), leadColor(l.status)) + '<span class="hidden text-xs text-muted sm:block">' + UI.fromNow(l.createdAt) + '</span></li>';
+          }).join('') + '</ul>'
+        : '<p class="mt-6 text-center text-sm text-muted">' + t('dashboard.noLeads') + '</p>';
+
+      const visitList = upcomingVisits.length
+        ? '<ul class="mt-4 space-y-3">' + upcomingVisits.map((v) => {
+            const prop = Query.propertyById(st.properties, v.propertyId);
+            const lead = Query.leadById(st.leads, v.leadId);
+            return '<li class="rounded-xl border border-themed p-3"><p class="text-sm font-medium text-heading line-clamp-1">' + (prop ? prop.title : '') + '</p><p class="mt-0.5 text-xs text-muted">' + (lead ? lead.name : '') + ' · ' + UI.fmtDateTime(v.datetime) + '</p></li>';
+          }).join('') + '</ul>'
+        : '<p class="mt-6 text-center text-sm text-muted">' + t('dashboard.noVisits') + '</p>';
+
+      const featuredCards = featured.map((p) =>
+        '<a href="imovel.html?slug=' + p.slug + '" class="group flex gap-3 rounded-xl border border-themed p-3 transition hover:border-brand-300"><img src="' + UI.photoUrl(p.slug, 1, 160, 120) + '" alt="' + p.title + '" class="h-16 w-20 shrink-0 rounded-lg object-cover"/><div class="min-w-0"><p class="truncate text-sm font-medium text-heading group-hover:text-brand-600">' + p.title + '</p><p class="text-sm font-semibold text-brand-600 dark:text-brand-400">' + UI.fmt(p.price) + '</p><div class="mt-1">' + UI.statusBadge(p.status) + '</div></div></a>'
+      ).join('');
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('dashboard.title'), subtitle: t('dashboard.welcome', { name: (user && user.name) || '' }) }) +
+        '<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">' + kpis + '</div>' +
+        '<div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">' +
+        '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + t('dashboard.byTypeTitle') + '</h3><div class="mt-4" id="chart-type"></div></div>' +
+        '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + t('dashboard.byStatusTitle') + '</h3><div class="mt-4" id="chart-status"></div></div>' +
+        '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + t('dashboard.trendTitle') + '</h3><div class="mt-4" id="chart-trend"></div></div>' +
+        '</div>' +
+        '<div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">' +
+        '<div class="surface-card rounded-2xl border p-5 xl:col-span-2"><div class="flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.recentLeads') + '</h3><a href="app-leads.html" class="text-sm font-medium text-brand-600 hover:text-brand-700">' + t('common.viewAll') + '</a></div>' + leadList + '</div>' +
+        '<div class="surface-card rounded-2xl border p-5"><div class="flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.upcomingVisits') + '</h3><a href="app-visitas.html" class="text-sm font-medium text-brand-600 hover:text-brand-700">' + t('common.viewAll') + '</a></div>' + visitList + '</div>' +
+        '</div>' +
+        '<div class="mt-5 surface-card rounded-2xl border p-5"><div class="flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.featuredProperties') + '</h3><a href="app-imoveis.html" class="text-sm font-medium text-brand-600 hover:text-brand-700">' + t('common.viewAll') + '</a></div><div class="mt-4 grid gap-4 sm:grid-cols-3">' + featuredCards + '</div></div>';
+
+      renderCharts();
+    };
+
+    function renderCharts() {
+      if (typeof ApexCharts === 'undefined') return;
+      charts.forEach((c) => c.destroy());
+      charts = [];
+      const t = UI.t;
+      const st = Re.get();
+      const dark = UIState.get().darkMode;
+      const baseText = dark ? '#98a2b3' : '#667085';
+      const grid = dark ? '#1f2937' : '#e4e7ec';
+      const common = {
+        chart: { fontFamily: 'Outfit, sans-serif', toolbar: { show: false }, foreColor: baseText },
+        grid: { borderColor: grid, strokeDashArray: 3 },
+        dataLabels: { enabled: false },
+        tooltip: { theme: dark ? 'dark' : 'light' },
+      };
+      const byType = Query.countByType(st.properties);
+      const byStatus = Query.countByStatus(st.properties);
+      const S = Data.VISITS_LEADS_SERIES;
+
+      const typeEl = document.getElementById('chart-type');
+      if (typeEl) {
+        const c = new ApexCharts(typeEl, Object.assign({}, common, {
+          chart: Object.assign({}, common.chart, { type: 'donut', height: 290 }),
+          series: [byType.casa, byType.apartamento, byType.comercial, byType.terreno],
+          labels: [t('types.casa'), t('types.apartamento'), t('types.comercial'), t('types.terreno')],
+          legend: { position: 'bottom' },
+          colors: ['#465fff', '#12b76a', '#f79009', '#0ba5ec'],
+          dataLabels: { enabled: true },
+          plotOptions: { pie: { donut: { size: '62%' } } },
+        }));
+        c.render(); charts.push(c);
+      }
+
+      const statusEl = document.getElementById('chart-status');
+      if (statusEl) {
+        const c = new ApexCharts(statusEl, Object.assign({}, common, {
+          chart: Object.assign({}, common.chart, { type: 'bar', height: 290 }),
+          series: [{ name: t('properties.columns.status'), data: [byStatus.disponivel, byStatus.reservado, byStatus.vendido] }],
+          xaxis: { categories: [t('statuses.disponivel'), t('statuses.reservado'), t('statuses.vendido')] },
+          plotOptions: { bar: { horizontal: true, borderRadius: 4, distributed: true, barHeight: '55%' } },
+          colors: ['#12b76a', '#f79009', '#98a2b3'],
+          legend: { show: false },
+          dataLabels: { enabled: true },
+        }));
+        c.render(); charts.push(c);
+      }
+
+      const trendEl = document.getElementById('chart-trend');
+      if (trendEl) {
+        const c = new ApexCharts(trendEl, Object.assign({}, common, {
+          chart: Object.assign({}, common.chart, { type: 'area', height: 290 }),
+          series: [
+            { name: t('dashboard.legendVisits'), data: S.visits },
+            { name: t('dashboard.legendLeads'), data: S.leads },
+          ],
+          xaxis: { categories: S.categories },
+          stroke: { curve: 'smooth', width: 2 },
+          fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05 } },
+          legend: { show: true, position: 'top' },
+          colors: ['#465fff', '#12b76a'],
+        }));
+        c.render(); charts.push(c);
+      }
+    }
+
+    window.onThemeChange = renderCharts;
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

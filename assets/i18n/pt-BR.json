@@ -1,0 +1,489 @@
+{
+  "brand": "Imobiliária",
+  "common": {
+    "search": "Buscar",
+    "noResults": "Nenhum resultado encontrado",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "viewAll": "Ver todos",
+    "viewDetails": "Ver detalhes",
+    "close": "Fechar",
+    "theme": "Tema",
+    "loading": "Carregando...",
+    "from": "A partir de",
+    "all": "Todos",
+    "back": "Voltar",
+    "perMonth": "/mês"
+  },
+  "nav": {
+    "home": "Início",
+    "listings": "Imóveis",
+    "favorites": "Favoritos",
+    "about": "Sobre",
+    "contact": "Contato",
+    "login": "Entrar",
+    "register": "Criar conta",
+    "getStarted": "Anunciar imóvel",
+    "dashboard": "Painel"
+  },
+  "appNav": {
+    "main": "Principal",
+    "manage": "Gestão",
+    "account": "Conta",
+    "dashboard": "Dashboard",
+    "properties": "Meus imóveis",
+    "leads": "Leads",
+    "visits": "Visitas",
+    "settings": "Configurações",
+    "collapse": "Recolher",
+    "logout": "Sair",
+    "searchPlaceholder": "Buscar imóveis, leads...",
+    "notifications": "Notificações",
+    "proTitle": "Plano PRO",
+    "proDesc": "Destaque seus imóveis e capte mais leads",
+    "viewPlans": "Ver planos"
+  },
+  "notifications": {
+    "newLead": "Novo lead: {{name}}",
+    "visitConfirmed": "Visita confirmada: {{name}}",
+    "propertySold": "Imóvel vendido: {{name}}"
+  },
+  "cookie": {
+    "title": "Usamos cookies",
+    "desc": "Usamos cookies para melhorar sua experiência de navegação.",
+    "policy": "Política de privacidade",
+    "accept": "Aceitar",
+    "decline": "Recusar"
+  },
+  "types": {
+    "casa": "Casa",
+    "apartamento": "Apartamento",
+    "comercial": "Comercial",
+    "terreno": "Terreno"
+  },
+  "purposes": {
+    "venda": "Venda",
+    "aluguel": "Aluguel",
+    "forSale": "À venda",
+    "forRent": "Para alugar"
+  },
+  "statuses": {
+    "disponivel": "Disponível",
+    "reservado": "Reservado",
+    "vendido": "Vendido"
+  },
+  "leadStatuses": {
+    "novo": "Novo",
+    "contatado": "Contatado",
+    "qualificado": "Qualificado",
+    "fechado": "Fechado",
+    "perdido": "Perdido"
+  },
+  "leadSources": {
+    "portal": "Portal de imóveis",
+    "site": "Site próprio",
+    "referral": "Indicação",
+    "social": "Redes sociais"
+  },
+  "visitStatuses": {
+    "agendada": "Agendada",
+    "confirmada": "Confirmada",
+    "realizada": "Realizada",
+    "cancelada": "Cancelada"
+  },
+  "agentRoles": {
+    "luxury": "Especialista em alto padrão",
+    "residential": "Imóveis residenciais",
+    "commercial": "Imóveis comerciais",
+    "rentals": "Locação",
+    "land": "Terrenos e lotes"
+  },
+  "amenities": {
+    "pool": "Piscina",
+    "gym": "Academia",
+    "garden": "Jardim",
+    "balcony": "Varanda",
+    "barbecue": "Churrasqueira",
+    "furnished": "Mobiliado",
+    "security": "Segurança 24h",
+    "elevator": "Elevador",
+    "petFriendly": "Aceita pets",
+    "playground": "Playground",
+    "concierge": "Portaria",
+    "solar": "Energia solar",
+    "acClimate": "Ar-condicionado",
+    "laundry": "Lavanderia"
+  },
+  "specs": {
+    "bedrooms": "Quartos",
+    "bathrooms": "Banheiros",
+    "parking": "Vagas",
+    "area": "Área",
+    "bedroom": "{{count}} quarto",
+    "bedroom_plural": "{{count}} quartos",
+    "bath": "{{count}} banheiro",
+    "bath_plural": "{{count}} banheiros",
+    "park": "{{count}} vaga",
+    "park_plural": "{{count}} vagas"
+  },
+  "card": {
+    "favorite": "Favoritar",
+    "unfavorite": "Remover dos favoritos",
+    "condo": "Condomínio",
+    "iptu": "IPTU"
+  },
+  "search": {
+    "purpose": "Finalidade",
+    "type": "Tipo",
+    "city": "Cidade ou bairro",
+    "cityPlaceholder": "Ex.: Pinheiros, São Paulo",
+    "priceRange": "Faixa de preço",
+    "minPrice": "Preço mínimo",
+    "maxPrice": "Preço máximo",
+    "anyPurpose": "Qualquer finalidade",
+    "anyType": "Qualquer tipo",
+    "submit": "Buscar imóveis"
+  },
+  "home": {
+    "heroBadge": "+1.200 imóveis disponíveis",
+    "heroTitle": "Encontre o imóvel perfeito para você",
+    "heroSubtitle": "Compre, alugue ou anuncie imóveis com a maior plataforma imobiliária da região.",
+    "featuredTitle": "Imóveis em destaque",
+    "featuredSubtitle": "Seleção das melhores oportunidades do momento",
+    "categoriesTitle": "Explore por tipo de imóvel",
+    "categoriesSubtitle": "Encontre exatamente o que procura",
+    "neighborhoodsTitle": "Bairros populares",
+    "neighborhoodsSubtitle": "Os endereços mais procurados",
+    "propertiesIn": "imóveis",
+    "testimonialsTitle": "O que dizem nossos clientes",
+    "testimonialsSubtitle": "Histórias de quem encontrou o lar ideal",
+    "ctaTitle": "Quer anunciar seu imóvel?",
+    "ctaSubtitle": "Cadastre-se gratuitamente e alcance milhares de compradores e locatários.",
+    "ctaButton": "Anunciar agora",
+    "statsProperties": "Imóveis ativos",
+    "statsClients": "Clientes atendidos",
+    "statsAgents": "Corretores",
+    "statsNeighborhoods": "Bairros"
+  },
+  "testimonials": {
+    "t1": "Encontrei meu apartamento em uma semana. Atendimento impecável do início ao fim!",
+    "t1Name": "Juliana Reis",
+    "t1Role": "Compradora",
+    "t2": "Vendi meu imóvel acima do valor esperado. Os corretores são extremamente profissionais.",
+    "t2Name": "Paulo Henrique",
+    "t2Role": "Vendedor",
+    "t3": "Processo de locação rápido e transparente. Recomendo a todos.",
+    "t3Name": "Sofia Albuquerque",
+    "t3Role": "Locatária"
+  },
+  "listings": {
+    "title": "Imóveis à venda e para alugar",
+    "resultsCount": "{{count}} imóvel encontrado",
+    "resultsCount_plural": "{{count}} imóveis encontrados",
+    "filters": "Filtros",
+    "clearFilters": "Limpar filtros",
+    "sortBy": "Ordenar por",
+    "gridView": "Grade",
+    "mapView": "Mapa",
+    "empty": "Nenhum imóvel corresponde aos filtros selecionados.",
+    "any": "Qualquer"
+  },
+  "sort": {
+    "relevance": "Relevância",
+    "priceAsc": "Menor preço",
+    "priceDesc": "Maior preço",
+    "areaDesc": "Maior área",
+    "recent": "Mais recentes"
+  },
+  "filterLabels": {
+    "purpose": "Finalidade",
+    "type": "Tipo de imóvel",
+    "price": "Preço",
+    "bedrooms": "Quartos (mín.)",
+    "bathrooms": "Banheiros (mín.)",
+    "parking": "Vagas (mín.)",
+    "area": "Área mínima (m²)",
+    "neighborhood": "Bairro"
+  },
+  "detail": {
+    "ref": "Referência",
+    "overview": "Visão geral",
+    "description": "Descrição",
+    "amenities": "Comodidades",
+    "location": "Localização",
+    "similar": "Imóveis similares",
+    "scheduleVisit": "Agendar visita",
+    "interested": "Tenho interesse",
+    "share": "Compartilhar",
+    "agent": "Corretor responsável",
+    "callAgent": "Ligar",
+    "emailAgent": "E-mail",
+    "viewGallery": "Ver galeria",
+    "notFound": "Imóvel não encontrado",
+    "notFoundDesc": "O imóvel que você procura não está mais disponível.",
+    "backToListings": "Voltar para imóveis",
+    "perMonth": "por mês"
+  },
+  "contactForm": {
+    "title": "Fale com o corretor",
+    "subtitle": "Preencha os dados e entraremos em contato.",
+    "name": "Nome completo",
+    "email": "E-mail",
+    "phone": "Telefone",
+    "message": "Mensagem",
+    "messageDefault": "Tenho interesse neste imóvel e gostaria de mais informações.",
+    "send": "Enviar mensagem",
+    "schedule": "Solicitar visita",
+    "preferredDate": "Data preferida",
+    "success": "Mensagem enviada! Em breve entraremos em contato.",
+    "errors": {
+      "name": "Informe seu nome",
+      "email": "Informe um e-mail válido",
+      "phone": "Informe seu telefone"
+    }
+  },
+  "favorites": {
+    "title": "Meus favoritos",
+    "subtitle": "Imóveis que você salvou",
+    "empty": "Você ainda não salvou nenhum imóvel.",
+    "emptyDesc": "Toque no coração nos imóveis para salvá-los aqui.",
+    "browse": "Explorar imóveis",
+    "clear": "Limpar tudo"
+  },
+  "about": {
+    "title": "Sobre a Imobiliária",
+    "subtitle": "Conectando pessoas aos seus lares desde 2010.",
+    "missionTitle": "Nossa missão",
+    "missionText": "Tornar a compra, venda e locação de imóveis simples, transparente e segura para todos.",
+    "valuesTitle": "Nossos valores",
+    "value1Title": "Transparência",
+    "value1Text": "Informações claras em cada etapa da negociação.",
+    "value2Title": "Atendimento",
+    "value2Text": "Corretores dedicados a entender o que você precisa.",
+    "value3Title": "Confiança",
+    "value3Text": "Mais de uma década realizando sonhos imobiliários.",
+    "teamTitle": "Nossos corretores",
+    "teamSubtitle": "Profissionais prontos para ajudar você",
+    "statsYears": "Anos de mercado",
+    "statsDeals": "Negócios fechados",
+    "statsAgents": "Corretores",
+    "statsCities": "Cidades atendidas"
+  },
+  "contact": {
+    "title": "Entre em contato",
+    "subtitle": "Estamos à disposição para tirar suas dúvidas.",
+    "formTitle": "Envie uma mensagem",
+    "infoTitle": "Informações de contato",
+    "address": "Endereço",
+    "addressValue": "Av. Paulista, 1000 — São Paulo, SP",
+    "phone": "Telefone",
+    "phoneValue": "+55 11 4000-1000",
+    "email": "E-mail",
+    "emailValue": "contato@imobiliaria.com",
+    "hours": "Horário de atendimento",
+    "hoursValue": "Seg a Sex, 9h às 18h"
+  },
+  "auth": {
+    "loginTitle": "Bem-vindo de volta",
+    "loginSubtitle": "Acesse o painel do corretor",
+    "registerTitle": "Crie sua conta",
+    "registerSubtitle": "Comece a anunciar e gerenciar seus imóveis",
+    "forgotTitle": "Recuperar senha",
+    "forgotSubtitle": "Enviaremos um link para redefinir sua senha",
+    "name": "Nome completo",
+    "email": "E-mail",
+    "password": "Senha",
+    "confirmPassword": "Confirmar senha",
+    "remember": "Lembrar de mim",
+    "forgot": "Esqueceu a senha?",
+    "loginCta": "Entrar",
+    "registerCta": "Criar conta",
+    "loggingIn": "Entrando...",
+    "sendLink": "Enviar link",
+    "sending": "Enviando...",
+    "noAccount": "Não tem uma conta?",
+    "hasAccount": "Já tem uma conta?",
+    "backToLogin": "Voltar para o login",
+    "loginError": "Não foi possível entrar. Verifique seus dados.",
+    "loginSuccess": "Login realizado com sucesso!",
+    "registerSuccess": "Conta criada com sucesso!",
+    "resetSent": "Se o e-mail existir, você receberá um link de recuperação.",
+    "demoTitle": "Conta demonstração",
+    "demoHint": "Qualquer e-mail e senha também funcionam."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Olá, {{name}}! Veja o resumo da sua carteira.",
+    "kpis": {
+      "activeProperties": "Imóveis ativos",
+      "newLeads": "Leads novos",
+      "scheduledVisits": "Visitas agendadas",
+      "totalViews": "Visualizações"
+    },
+    "byTypeTitle": "Imóveis por tipo",
+    "byStatusTitle": "Imóveis por status",
+    "trendTitle": "Visitas e leads por período",
+    "recentLeads": "Leads recentes",
+    "upcomingVisits": "Próximas visitas",
+    "featuredProperties": "Imóveis em destaque",
+    "noLeads": "Nenhum lead recente.",
+    "noVisits": "Nenhuma visita agendada.",
+    "legendVisits": "Visitas",
+    "legendLeads": "Leads",
+    "viewsLabel": "visualizações"
+  },
+  "properties": {
+    "title": "Meus imóveis",
+    "subtitle": "Gerencie sua carteira de imóveis",
+    "new": "Novo imóvel",
+    "newTitle": "Cadastrar imóvel",
+    "editTitle": "Editar imóvel",
+    "columns": {
+      "property": "Imóvel",
+      "type": "Tipo",
+      "purpose": "Finalidade",
+      "price": "Preço",
+      "status": "Status",
+      "views": "Views",
+      "actions": "Ações"
+    },
+    "fields": {
+      "title": "Título do anuncio",
+      "type": "Tipo",
+      "purpose": "Finalidade",
+      "status": "Status",
+      "price": "Preço (R$)",
+      "bedrooms": "Quartos",
+      "bathrooms": "Banheiros",
+      "parking": "Vagas",
+      "area": "Área (m²)",
+      "neighborhood": "Bairro",
+      "city": "Cidade",
+      "address": "Endereço",
+      "description": "Descrição",
+      "featured": "Imóvel em destaque",
+      "photos": "Fotos"
+    },
+    "uploadPhotos": "Arraste fotos ou clique para enviar",
+    "uploadHint": "Mock — as fotos são geradas automaticamente",
+    "filters": {
+      "allTypes": "Todos os tipos",
+      "allPurposes": "Todas as finalidades",
+      "allStatuses": "Todos os status"
+    },
+    "created": "Imóvel cadastrado!",
+    "updated": "Imóvel atualizado!",
+    "removed": "Imóvel removido.",
+    "errors": {
+      "title": "Informe o título",
+      "price": "Informe um preço válido"
+    }
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Acompanhe e qualifique seus contatos",
+    "columns": {
+      "name": "Lead",
+      "property": "Imóvel de interesse",
+      "source": "Origem",
+      "status": "Status",
+      "date": "Data",
+      "actions": "Ações"
+    },
+    "filters": {
+      "allStatuses": "Todos os status",
+      "allSources": "Todas as origens"
+    },
+    "drawer": {
+      "title": "Detalhes do lead",
+      "contact": "Contato",
+      "interest": "Imóvel de interesse",
+      "message": "Mensagem",
+      "changeStatus": "Alterar status",
+      "noProperty": "Consulta geral",
+      "scheduleVisit": "Agendar visita"
+    },
+    "statusUpdated": "Status do lead atualizado.",
+    "removed": "Lead removido."
+  },
+  "visits": {
+    "title": "Visitas",
+    "subtitle": "Sua agenda de visitas",
+    "listView": "Lista",
+    "calendarView": "Calendário",
+    "upcoming": "Próximas visitas",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "withLead": "com {{name}}",
+    "at": "às {{time}}",
+    "empty": "Nenhuma visita nesta data.",
+    "confirmed": "Visita confirmada!",
+    "canceled": "Visita cancelada.",
+    "weekdays": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
+  },
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Gerencie seu perfil e preferências",
+    "tabs": {
+      "profile": "Perfil",
+      "account": "Conta",
+      "team": "Equipe",
+      "notifications": "Notificações"
+    },
+    "profile": {
+      "name": "Nome",
+      "email": "E-mail",
+      "role": "Cargo",
+      "creci": "CRECI",
+      "phone": "Telefone",
+      "changePhoto": "Alterar foto",
+      "save": "Salvar alterações",
+      "saved": "Perfil atualizado!"
+    },
+    "account": {
+      "current": "Senha atual",
+      "new": "Nova senha",
+      "confirm": "Confirmar senha",
+      "update": "Atualizar senha",
+      "updated": "Senha atualizada!",
+      "dangerTitle": "Zona de perigo",
+      "dangerDesc": "Excluir sua conta é uma ação permanente e não pode ser desfeita.",
+      "deleteAccount": "Excluir conta"
+    },
+    "team": {
+      "admin": "Administrador",
+      "member": "Corretor",
+      "invite": "Convidar corretor"
+    },
+    "notifications": {
+      "email": "Notificações por e-mail",
+      "emailDesc": "Receba avisos de novos leads por e-mail",
+      "push": "Notificações push",
+      "pushDesc": "Alertas no navegador em tempo real",
+      "leads": "Novos leads",
+      "leadsDesc": "Seja avisado quando um lead chegar",
+      "visits": "Lembretes de visita",
+      "visitsDesc": "Avisos antes das visitas agendadas",
+      "saved": "Preferências salvas!"
+    }
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "desc": "A página que você procura não existe ou foi movida.",
+    "home": "Voltar ao início",
+    "dashboard": "Ir para o painel"
+  },
+  "footer": {
+    "tagline": "A plataforma imobiliária que conecta você ao imóvel ideal.",
+    "explore": "Explorar",
+    "company": "Empresa",
+    "legal": "Legal",
+    "privacy": "Privacidade",
+    "terms": "Termos de uso",
+    "rights": "Todos os direitos reservados."
+  }
+}

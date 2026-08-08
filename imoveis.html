@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    const PAGE_SIZE = 9;
+    const SORTS = [
+      { key: 'relevance', labelKey: 'sort.relevance' },
+      { key: 'price-asc', labelKey: 'sort.priceAsc' },
+      { key: 'price-desc', labelKey: 'sort.priceDesc' },
+      { key: 'area-desc', labelKey: 'sort.areaDesc' },
+      { key: 'recent', labelKey: 'sort.recent' },
+    ];
+    const TYPES = ['casa', 'apartamento', 'comercial', 'terreno'];
+    const ROOMS = [1, 2, 3, 4];
+
+    const params = new URLSearchParams(window.location.search);
+    const ui = {
+      filters: {
+        query: params.get('q') || undefined,
+        purpose: params.get('purpose') || '',
+        type: params.get('type') || '',
+        maxPrice: params.get('maxPrice') ? Number(params.get('maxPrice')) : undefined,
+      },
+      sort: 'relevance',
+      view: 'grid',
+      page: 1,
+      mobileFilters: false,
+    };
+
+    function filterSidebar(neighborhoods) {
+      const t = UI.t, icon = UI.icon, f = ui.filters;
+      const label = 'mb-2 block text-sm font-semibold text-heading';
+      const ctrl = 'h-10 w-full rounded-lg border border-themed bg-card-bg px-3 text-sm text-body focus-ring surface-card';
+      const roomGroup = (field) => '<div class="flex gap-1.5">' + ROOMS.map((n) => {
+        const active = f[field] === n;
+        return '<button type="button" data-room="' + field + '" data-n="' + n + '" class="flex h-9 flex-1 items-center justify-center rounded-lg border text-sm font-medium transition ' + (active ? 'border-brand-500 bg-brand-500 text-white' : 'border-themed text-body hover:border-brand-300') + '">' + n + '+</button>';
+      }).join('') + '</div>';
+      const purposeGroup = ['', 'venda', 'aluguel'].map((p) => {
+        const active = (f.purpose || '') === p;
+        return '<button type="button" data-purpose="' + p + '" class="flex h-9 flex-1 items-center justify-center rounded-lg border text-sm font-medium transition ' + (active ? 'border-brand-500 bg-brand-500 text-white' : 'border-themed text-body hover:border-brand-300') + '">' + (p === '' ? t('listings.any') : t('purposes.' + p)) + '</button>';
+      }).join('');
+      const typeOpts = '<option value="">' + t('listings.any') + '</option>' + TYPES.map((tp) => '<option value="' + tp + '"' + (f.type === tp ? ' selected' : '') + '>' + t('types.' + tp) + '</option>').join('');
+      const hoodOpts = '<option value="">' + t('listings.any') + '</option>' + neighborhoods.map((n) => '<option value="' + n + '"' + (f.neighborhood === n ? ' selected' : '') + '>' + n + '</option>').join('');
+      return (
+        '<div class="surface-card rounded-2xl border p-5"><div class="mb-4 flex items-center justify-between"><h3 class="flex items-center gap-2 text-base font-semibold text-heading">' + icon('sliders', { size: 18 }) + ' ' + t('listings.filters') + '</h3><button type="button" data-clear class="text-xs font-medium text-brand-600 hover:text-brand-700">' + t('listings.clearFilters') + '</button></div>' +
+        '<div class="space-y-5">' +
+        '<div><span class="' + label + '">' + t('filterLabels.purpose') + '</span><div class="flex gap-1.5">' + purposeGroup + '</div></div>' +
+        '<div><label class="' + label + '">' + t('filterLabels.type') + '</label><select data-filter="type" class="' + ctrl + '">' + typeOpts + '</select></div>' +
+        '<div><label class="' + label + '">' + t('filterLabels.neighborhood') + '</label><select data-filter="neighborhood" class="' + ctrl + '">' + hoodOpts + '</select></div>' +
+        '<div><span class="' + label + '">' + t('filterLabels.price') + '</span><div class="flex items-center gap-2"><input type="number" min="0" data-filter="minPrice" placeholder="' + t('search.minPrice') + '" value="' + (f.minPrice != null ? f.minPrice : '') + '" class="' + ctrl + '"/><span class="text-muted">&ndash;</span><input type="number" min="0" data-filter="maxPrice" placeholder="' + t('search.maxPrice') + '" value="' + (f.maxPrice != null ? f.maxPrice : '') + '" class="' + ctrl + '"/></div></div>' +
+        '<div><span class="' + label + '">' + t('filterLabels.bedrooms') + '</span>' + roomGroup('bedrooms') + '</div>' +
+        '<div><span class="' + label + '">' + t('filterLabels.bathrooms') + '</span>' + roomGroup('bathrooms') + '</div>' +
+        '<div><span class="' + label + '">' + t('filterLabels.parking') + '</span>' + roomGroup('parking') + '</div>' +
+        '<div><label class="' + label + '">' + t('filterLabels.area') + '</label><input type="number" min="0" data-filter="minArea" placeholder="m²" value="' + (f.minArea != null ? f.minArea : '') + '" class="' + ctrl + '"/></div>' +
+        '</div></div>'
+      );
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const properties = Re.get().properties;
+      const neighborhoods = Query.uniqueNeighborhoods(properties);
+      const filtered = Query.sortProperties(Query.filterProperties(properties, ui.filters), ui.sort);
+      const paged = Query.paginate(filtered, ui.page, PAGE_SIZE);
+
+      const sortOpts = SORTS.map((s) => '<option value="' + s.key + '"' + (ui.sort === s.key ? ' selected' : '') + '>' + t(s.labelKey) + '</option>').join('');
+      const viewBtn = (v, ic, labelKey) => '<button type="button" data-view="' + v + '" class="flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition ' + (ui.view === v ? 'bg-brand-500 text-white' : 'text-body') + '">' + icon(ic, { size: 15 }) + ' <span class="hidden sm:inline">' + t(labelKey) + '</span></button>';
+
+      let content;
+      if (filtered.length === 0) {
+        content = UI.emptyState({ icon: 'building', title: t('listings.empty'), action: '<button type="button" data-clear class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600">' + t('listings.clearFilters') + '</button>' });
+      } else if (ui.view === 'map') {
+        content = UI.mapPlaceholder({ properties: filtered, height: 560 });
+      } else {
+        const grid = '<div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">' + paged.items.map((p) => UI.propertyCard(p)).join('') + '</div>';
+        let pag = '';
+        if (paged.pageCount > 1) {
+          const pageBtns = [];
+          for (let i = 1; i <= paged.pageCount; i++) pageBtns.push('<button type="button" data-page="' + i + '" class="flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium transition ' + (paged.page === i ? 'bg-brand-500 text-white' : 'border border-themed text-body hover:border-brand-300') + '">' + i + '</button>');
+          pag = '<div class="mt-8 flex items-center justify-center gap-1">' +
+            '<button type="button" data-page="' + (paged.page - 1) + '" ' + (paged.page === 1 ? 'disabled' : '') + ' class="flex h-10 w-10 items-center justify-center rounded-lg border border-themed text-body disabled:opacity-40">' + icon('chevron-left', { size: 16 }) + '</button>' +
+            pageBtns.join('') +
+            '<button type="button" data-page="' + (paged.page + 1) + '" ' + (paged.page === paged.pageCount ? 'disabled' : '') + ' class="flex h-10 w-10 items-center justify-center rounded-lg border border-themed text-body disabled:opacity-40">' + icon('chevron-right', { size: 16 }) + '</button></div>';
+        }
+        content = grid + pag;
+      }
+
+      const drawer = ui.mobileFilters
+        ? '<div data-mobile-overlay class="fixed inset-0 z-[80] flex lg:hidden"><div class="absolute inset-0 bg-gray-900/50"></div><div class="relative ml-auto h-full w-full max-w-xs overflow-y-auto p-4" style="background-color:var(--tx-body-bg)"><div class="mb-3 flex justify-end"><button type="button" data-close-mobile class="text-muted">' + icon('x', { size: 22 }) + '</button></div>' + filterSidebar(neighborhoods) + '</div></div>'
+        : '';
+
+      document.getElementById('tx-main').innerHTML =
+        '<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">' +
+        '<h1 class="text-2xl font-bold text-heading sm:text-3xl">' + t('listings.title') + '</h1>' +
+        '<p class="mt-1 text-sm text-muted">' + t('listings.resultsCount', { count: filtered.length }) + '</p>' +
+        '<div class="mt-6 grid gap-6 lg:grid-cols-[280px_1fr]">' +
+        '<aside class="hidden lg:block">' + filterSidebar(neighborhoods) + '</aside>' +
+        '<div><div class="mb-4 flex flex-wrap items-center justify-between gap-3">' +
+        '<button type="button" data-open-mobile class="flex h-10 items-center gap-2 rounded-lg border border-themed px-4 text-sm font-medium text-body lg:hidden">' + icon('sliders', { size: 16 }) + ' ' + t('listings.filters') + '</button>' +
+        '<div class="ml-auto flex items-center gap-2"><div class="flex items-center rounded-lg border border-themed p-1">' + viewBtn('grid', 'grid', 'listings.gridView') + viewBtn('map', 'map', 'listings.mapView') + '</div>' +
+        '<select data-sort class="h-10 rounded-lg border border-themed bg-card-bg px-3 text-sm text-body focus-ring surface-card" aria-label="' + t('listings.sortBy') + '">' + sortOpts + '</select></div></div>' +
+        content + '</div></div></div>' + drawer;
+
+      wire();
+    };
+
+    function patch(p) { Object.assign(ui.filters, p); ui.page = 1; window.renderPage(); }
+    function clear() { ui.filters = {}; ui.page = 1; window.renderPage(); }
+
+    function wire() {
+      const main = document.getElementById('tx-main');
+      main.querySelectorAll('[data-clear]').forEach((b) => b.addEventListener('click', clear));
+      main.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { ui.view = b.getAttribute('data-view'); window.renderPage(); }));
+      main.querySelectorAll('[data-page]').forEach((b) => b.addEventListener('click', () => { ui.page = Number(b.getAttribute('data-page')); window.renderPage(); }));
+      const sortSel = main.querySelector('[data-sort]');
+      if (sortSel) sortSel.addEventListener('change', () => { ui.sort = sortSel.value; ui.page = 1; window.renderPage(); });
+      main.querySelectorAll('[data-purpose]').forEach((b) => b.addEventListener('click', () => patch({ purpose: b.getAttribute('data-purpose') })));
+      main.querySelectorAll('[data-room]').forEach((b) => b.addEventListener('click', () => {
+        const field = b.getAttribute('data-room'), n = Number(b.getAttribute('data-n'));
+        patch({ [field]: ui.filters[field] === n ? undefined : n });
+      }));
+      main.querySelectorAll('[data-filter]').forEach((el) => {
+        const ev = el.tagName === 'SELECT' ? 'change' : 'change';
+        el.addEventListener(ev, () => {
+          const key = el.getAttribute('data-filter');
+          const isNum = ['minPrice', 'maxPrice', 'minArea'].includes(key);
+          const val = el.value === '' ? undefined : (isNum ? Number(el.value) : el.value);
+          patch({ [key]: val });
+        });
+      });
+      const openMobile = main.querySelector('[data-open-mobile]');
+      if (openMobile) openMobile.addEventListener('click', () => { ui.mobileFilters = true; window.renderPage(); });
+      const closeMobile = main.querySelector('[data-close-mobile]');
+      if (closeMobile) closeMobile.addEventListener('click', () => { ui.mobileFilters = false; window.renderPage(); });
+      const overlay = main.querySelector('[data-mobile-overlay]');
+      if (overlay) overlay.addEventListener('click', (e) => { if (e.target === overlay || e.target.classList.contains('bg-gray-900/50')) { ui.mobileFilters = false; window.renderPage(); } });
+    }
+
+    window.onFavoriteChange = function () { window.renderPage(); };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    const CATEGORIES = [
+      { type: 'casa', icon: 'home' },
+      { type: 'apartamento', icon: 'building' },
+      { type: 'comercial', icon: 'store' },
+      { type: 'terreno', icon: 'map' },
+    ];
+    const TESTIMONIALS = ['t1', 't2', 't3'];
+    const PRICE_STEPS = [300000, 600000, 1000000, 2000000, 5000000];
+
+    function searchBar() {
+      const t = UI.t, icon = UI.icon;
+      const ctrl = 'h-12 w-full rounded-xl border border-themed bg-card-bg px-3.5 text-sm text-body focus-ring surface-card';
+      const typeOpts = ['casa', 'apartamento', 'comercial', 'terreno'].map((tp) => '<option value="' + tp + '">' + t('types.' + tp) + '</option>').join('');
+      const priceOpts = PRICE_STEPS.map((v) => '<option value="' + v + '">' + t('common.from') + ' ' + new Intl.NumberFormat('pt-BR', { notation: 'compact' }).format(v) + '</option>').join('');
+      return (
+        '<form data-search class="surface-card rounded-2xl border p-4 shadow-theme-lg"><div class="grid gap-3 md:grid-cols-[1fr_1fr_1.4fr_1fr_auto]">' +
+        '<select name="purpose" class="' + ctrl + '" aria-label="' + t('search.purpose') + '"><option value="">' + t('search.anyPurpose') + '</option><option value="venda">' + t('purposes.venda') + '</option><option value="aluguel">' + t('purposes.aluguel') + '</option></select>' +
+        '<select name="type" class="' + ctrl + '" aria-label="' + t('search.type') + '"><option value="">' + t('search.anyType') + '</option>' + typeOpts + '</select>' +
+        '<div class="relative"><span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">' + icon('search', { size: 18 }) + '</span><input name="q" placeholder="' + t('search.cityPlaceholder') + '" class="' + ctrl + ' pl-10"/></div>' +
+        '<select name="maxPrice" class="' + ctrl + '" aria-label="' + t('search.maxPrice') + '"><option value="">' + t('search.maxPrice') + '</option>' + priceOpts + '</select>' +
+        '<button type="submit" class="flex h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-6 text-sm font-medium text-white transition hover:bg-brand-600">' + icon('search', { size: 18 }) + '<span class="hidden sm:inline">' + t('search.submit') + '</span></button>' +
+        '</div></form>'
+      );
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, photo = UI.photoUrl;
+      const st = Re.get();
+      const properties = st.properties;
+      const featured = properties.filter((p) => p.featured).slice(0, 6);
+      const countByType = (type) => properties.filter((p) => p.type === type).length;
+      const neighborhoods = Query.uniqueNeighborhoods(properties).slice(0, 6);
+      const countByHood = (n) => properties.filter((p) => p.neighborhood === n).length;
+
+      const stats = [
+        { value: '1.200+', key: 'statsProperties' },
+        { value: '8.500+', key: 'statsClients' },
+        { value: '45', key: 'statsAgents' },
+        { value: '60+', key: 'statsNeighborhoods' },
+      ];
+
+      const hero =
+        '<section class="relative overflow-hidden"><div class="absolute inset-0 -z-10 bg-gray-900"><img src="' + photo('hero-cidade', 1, 1600, 900) + '" alt="" class="h-full w-full object-cover"/><div class="absolute inset-0 bg-gradient-to-b from-gray-950/70 via-gray-950/55 to-gray-950/75"></div></div>' +
+        '<div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32"><div class="max-w-2xl">' +
+        '<span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-medium text-white backdrop-blur">' + icon('home', { size: 14 }) + ' ' + t('home.heroBadge') + '</span>' +
+        '<h1 class="mt-5 text-4xl font-bold leading-tight text-white sm:text-5xl">' + t('home.heroTitle') + '</h1>' +
+        '<p class="mt-4 text-lg text-gray-200">' + t('home.heroSubtitle') + '</p></div>' +
+        '<div class="mt-8 max-w-5xl">' + searchBar() + '</div></div></section>';
+
+      const statsSection =
+        '<section class="border-b border-themed surface-card"><div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">' +
+        stats.map((s) => '<div class="text-center"><p class="text-3xl font-bold text-brand-600 dark:text-brand-400">' + s.value + '</p><p class="mt-1 text-sm text-muted">' + t('home.' + s.key) + '</p></div>').join('') +
+        '</div></section>';
+
+      const featuredSection =
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="flex items-end justify-between"><div><h2 class="text-2xl font-bold text-heading sm:text-3xl">' + t('home.featuredTitle') + '</h2><p class="mt-2 text-muted">' + t('home.featuredSubtitle') + '</p></div>' +
+        '<a href="imoveis.html" class="hidden items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700 sm:flex">' + t('common.viewAll') + ' ' + icon('arrow-right', { size: 16 }) + '</a></div>' +
+        '<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">' + featured.map((p) => UI.propertyCard(p)).join('') + '</div></section>';
+
+      const categoriesSection =
+        '<section class="surface-card border-y border-themed"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="text-center"><h2 class="text-2xl font-bold text-heading sm:text-3xl">' + t('home.categoriesTitle') + '</h2><p class="mt-2 text-muted">' + t('home.categoriesSubtitle') + '</p></div>' +
+        '<div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">' + CATEGORIES.map((c) =>
+          '<a href="imoveis.html?type=' + c.type + '" class="group rounded-2xl border border-themed p-6 text-center transition hover:border-brand-300 hover:shadow-theme-md"><span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 transition group-hover:bg-brand-500 group-hover:text-white dark:bg-brand-500/15">' + icon(c.icon, { size: 26 }) + '</span><p class="mt-4 font-semibold text-heading">' + t('types.' + c.type) + '</p><p class="text-sm text-muted">' + countByType(c.type) + ' ' + t('home.propertiesIn') + '</p></a>'
+        ).join('') + '</div></div></section>';
+
+      const hoodSection =
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="text-center"><h2 class="text-2xl font-bold text-heading sm:text-3xl">' + t('home.neighborhoodsTitle') + '</h2><p class="mt-2 text-muted">' + t('home.neighborhoodsSubtitle') + '</p></div>' +
+        '<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">' + neighborhoods.map((n, i) =>
+          '<a href="imoveis.html?q=' + encodeURIComponent(n) + '" class="group relative h-44 overflow-hidden rounded-2xl bg-gray-900"><img src="' + photo('hood-' + i, 1, 600, 400) + '" alt="' + n + '" class="h-full w-full object-cover transition group-hover:scale-105"/><div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 to-transparent"></div><div class="absolute bottom-4 left-4"><p class="text-lg font-semibold text-white">' + n + '</p><p class="text-sm text-gray-200">' + countByHood(n) + ' ' + t('home.propertiesIn') + '</p></div></a>'
+        ).join('') + '</div></section>';
+
+      const stars = Array.from({ length: 5 }).map(() => icon('star', { size: 16 })).join('');
+      const testimonialsSection =
+        '<section class="surface-card border-y border-themed"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="text-center"><h2 class="text-2xl font-bold text-heading sm:text-3xl">' + t('home.testimonialsTitle') + '</h2><p class="mt-2 text-muted">' + t('home.testimonialsSubtitle') + '</p></div>' +
+        '<div class="mt-8 grid gap-6 lg:grid-cols-3">' + TESTIMONIALS.map((id, i) =>
+          '<figure class="rounded-2xl border border-themed p-6"><div class="flex gap-1 text-warning-500">' + stars + '</div><blockquote class="mt-4 text-sm text-body">&ldquo;' + t('testimonials.' + id) + '&rdquo;</blockquote><figcaption class="mt-5 flex items-center gap-3"><img src="' + photo('client-' + i, 1, 80, 80) + '" alt="" class="h-10 w-10 rounded-full object-cover"/><div><p class="text-sm font-semibold text-heading">' + t('testimonials.' + id + 'Name') + '</p><p class="text-xs text-muted">' + t('testimonials.' + id + 'Role') + '</p></div></figcaption></figure>'
+        ).join('') + '</div></div></section>';
+
+      const cta =
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="relative overflow-hidden rounded-3xl bg-brand-500 px-6 py-14 text-center sm:px-12"><div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10"></div><div class="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/10"></div>' +
+        '<h2 class="relative text-2xl font-bold text-white sm:text-3xl">' + t('home.ctaTitle') + '</h2><p class="relative mx-auto mt-3 max-w-xl text-brand-50">' + t('home.ctaSubtitle') + '</p>' +
+        '<a href="registro.html" class="relative mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-white px-7 text-sm font-semibold text-brand-600 transition hover:bg-brand-50">' + icon('plus', { size: 18 }) + ' ' + t('home.ctaButton') + '</a></div></section>';
+
+      document.getElementById('tx-main').innerHTML = hero + statsSection + featuredSection + categoriesSection + hoodSection + testimonialsSection + cta;
+
+      const form = document.querySelector('[data-search]');
+      if (form) form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const params = new URLSearchParams();
+        if (form.purpose.value) params.set('purpose', form.purpose.value);
+        if (form.type.value) params.set('type', form.type.value);
+        if (form.q.value.trim()) params.set('q', form.q.value.trim());
+        if (form.maxPrice.value) params.set('maxPrice', form.maxPrice.value);
+        window.location.href = 'imoveis.html?' + params.toString();
+      });
+    };
+
+    // Re-render featured cards when favorites change so the heart state updates.
+    window.onFavoriteChange = function () { window.renderPage(); };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

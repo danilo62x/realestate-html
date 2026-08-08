@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    const VALUES = [
+      { icon: 'shield-check', key: 'value1' },
+      { icon: 'users', key: 'value2' },
+      { icon: 'star', key: 'value3' },
+    ];
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, photo = UI.photoUrl;
+      const agents = Re.get().agents;
+      const stats = [
+        { value: '15+', key: 'statsYears' },
+        { value: '6.300', key: 'statsDeals' },
+        { value: '45', key: 'statsAgents' },
+        { value: '12', key: 'statsCities' },
+      ];
+
+      const hero =
+        '<section class="relative overflow-hidden border-b border-themed"><div class="absolute inset-0 -z-10"><img src="' + photo('about-hero', 1, 1600, 600) + '" alt="" class="h-full w-full object-cover"/><div class="absolute inset-0 bg-gray-950/65"></div></div>' +
+        '<div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"><h1 class="text-3xl font-bold text-white sm:text-4xl">' + t('about.title') + '</h1><p class="mt-3 max-w-2xl text-lg text-gray-200">' + t('about.subtitle') + '</p></div></section>';
+
+      const mission =
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="grid gap-10 lg:grid-cols-2 lg:items-center"><div><h2 class="text-2xl font-bold text-heading">' + t('about.missionTitle') + '</h2><p class="mt-4 leading-relaxed text-body">' + t('about.missionText') + '</p></div><img src="' + photo('about-mission', 1, 800, 500) + '" alt="" class="rounded-2xl object-cover"/></div></section>';
+
+      const statsSection =
+        '<section class="surface-card border-y border-themed"><div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">' +
+        stats.map((s) => '<div class="text-center"><p class="text-3xl font-bold text-brand-600 dark:text-brand-400">' + s.value + '</p><p class="mt-1 text-sm text-muted">' + t('about.' + s.key) + '</p></div>').join('') + '</div></section>';
+
+      const values =
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="text-center"><h2 class="text-2xl font-bold text-heading">' + t('about.valuesTitle') + '</h2></div><div class="mt-8 grid gap-6 lg:grid-cols-3">' +
+        VALUES.map((v) => '<div class="rounded-2xl border border-themed p-6 text-center"><span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 dark:bg-brand-500/15">' + icon(v.icon, { size: 26 }) + '</span><h3 class="mt-4 font-semibold text-heading">' + t('about.' + v.key + 'Title') + '</h3><p class="mt-2 text-sm text-muted">' + t('about.' + v.key + 'Text') + '</p></div>').join('') + '</div></section>';
+
+      const team =
+        '<section class="surface-card border-t border-themed"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="text-center"><h2 class="text-2xl font-bold text-heading">' + t('about.teamTitle') + '</h2><p class="mt-2 text-muted">' + t('about.teamSubtitle') + '</p></div>' +
+        '<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">' + agents.map((a) =>
+          '<div class="rounded-2xl border border-themed p-5 text-center">' + UI.avatar({ src: a.avatar, name: a.name, size: 'xl' }) + '<p class="mt-3 font-semibold text-heading">' + a.name + '</p><p class="text-xs text-muted">' + t(a.role) + '</p><p class="mt-1 text-xs text-muted">' + a.creci + '</p></div>'
+        ).join('') + '</div></div></section>';
+
+      document.getElementById('tx-main').innerHTML = hero + mission + statsSection + values + team;
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

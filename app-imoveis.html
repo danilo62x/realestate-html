@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    const TYPES = ['casa', 'apartamento', 'comercial', 'terreno'];
+    const PURPOSES = ['venda', 'aluguel'];
+    const STATUSES = ['disponivel', 'reservado', 'vendido'];
+    const ui = { type: '', status: '', editing: null };
+
+    function rows() {
+      let out = Query.filterProperties(Re.get().properties, { type: ui.type });
+      if (ui.status) out = out.filter((p) => p.status === ui.status);
+      return out;
+    }
+
+    function modalBody(p) {
+      const t = UI.t, icon = UI.icon;
+      const ctrl = 'h-11 w-full rounded-lg border border-themed bg-card-bg px-3 text-sm text-body focus-ring surface-card';
+      const lbl = 'mb-1.5 block text-sm font-medium text-heading';
+      const sel = (name, label, opts, val, prefix) => '<div><label class="' + lbl + '">' + label + '</label><select name="' + name + '" class="' + ctrl + '">' + opts.map((o) => '<option value="' + o + '"' + (val === o ? ' selected' : '') + '>' + t(prefix + '.' + o) + '</option>').join('') + '</select></div>';
+      const inp = (name, label, type, val) => '<div><label class="' + lbl + '">' + label + '</label><input name="' + name + '" type="' + (type || 'text') + '" value="' + (val != null ? val : '') + '" class="' + ctrl + '"/></div>';
+      return (
+        '<form data-prop-form class="space-y-4">' +
+        inp('title', t('properties.fields.title'), 'text', p ? p.title : '') +
+        '<div class="grid gap-4 sm:grid-cols-3">' + sel('type', t('properties.fields.type'), TYPES, p ? p.type : 'apartamento', 'types') + sel('purpose', t('properties.fields.purpose'), PURPOSES, p ? p.purpose : 'venda', 'purposes') + sel('status', t('properties.fields.status'), STATUSES, p ? p.status : 'disponivel', 'statuses') + '</div>' +
+        '<div class="grid gap-4 sm:grid-cols-2">' + inp('price', t('properties.fields.price'), 'number', p ? p.price : 0) + inp('area', t('properties.fields.area'), 'number', p ? p.area : 0) + '</div>' +
+        '<div class="grid gap-4 sm:grid-cols-3">' + inp('bedrooms', t('properties.fields.bedrooms'), 'number', p ? p.bedrooms : 0) + inp('bathrooms', t('properties.fields.bathrooms'), 'number', p ? p.bathrooms : 0) + inp('parking', t('properties.fields.parking'), 'number', p ? p.parking : 0) + '</div>' +
+        '<div class="grid gap-4 sm:grid-cols-2">' + inp('neighborhood', t('properties.fields.neighborhood'), 'text', p ? p.neighborhood : '') + inp('city', t('properties.fields.city'), 'text', p ? p.city : 'São Paulo') + '</div>' +
+        inp('address', t('properties.fields.address'), 'text', p ? p.address : '') +
+        '<div><label class="' + lbl + '">' + t('properties.fields.description') + '</label><textarea name="description" rows="3" class="w-full rounded-lg border border-themed bg-card-bg px-3 py-2 text-sm text-body focus-ring surface-card">' + (p ? p.description : '') + '</textarea></div>' +
+        '<div class="rounded-xl border border-dashed border-themed p-5 text-center"><span class="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15">' + icon('upload', { size: 20 }) + '</span><p class="mt-2 text-sm font-medium text-body">' + t('properties.uploadPhotos') + '</p><p class="text-xs text-muted">' + t('properties.uploadHint') + '</p></div>' +
+        '<label class="flex items-center gap-2 text-sm text-body"><input type="checkbox" name="featured" ' + (p && p.featured ? 'checked' : '') + ' class="h-4 w-4 rounded border-themed accent-brand-500"/>' + t('properties.fields.featured') + '</label>' +
+        '</form>'
+      );
+    }
+
+    function openPropModal(p) {
+      const t = UI.t;
+      ui.editing = p;
+      const footer =
+        '<button type="button" data-modal-close class="rounded-lg border border-themed px-4 py-2 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + t('common.cancel') + '</button>' +
+        '<button type="button" data-prop-save class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600">' + t('common.save') + '</button>';
+      const host = document.getElementById('prop-modal-host');
+      host.innerHTML = UI.modal('prop-modal', { title: p ? t('properties.editTitle') : t('properties.newTitle'), body: modalBody(p), footer: footer, size: 'xl' });
+      UI.openModal('prop-modal');
+      host.querySelector('[data-prop-save]').addEventListener('click', saveProp);
+    }
+
+    function saveProp() {
+      const t = UI.t;
+      const form = document.querySelector('[data-prop-form]');
+      const title = form.title.value.trim();
+      const price = Number(form.price.value);
+      if (!title) { UI.notify(t('properties.errors.title'), 'error'); return; }
+      if (!price || price <= 0) { UI.notify(t('properties.errors.price'), 'error'); return; }
+      const p = ui.editing;
+      const payload = {
+        title, type: form.type.value, purpose: form.purpose.value, status: form.status.value,
+        price, condo: p ? p.condo : 0, iptu: p ? p.iptu : 0,
+        bedrooms: Number(form.bedrooms.value), bathrooms: Number(form.bathrooms.value), parking: Number(form.parking.value), area: Number(form.area.value),
+        neighborhood: form.neighborhood.value, city: form.city.value, state: p ? p.state : 'SP', address: form.address.value,
+        lat: p ? p.lat : -23.56, lng: p ? p.lng : -46.65, description: form.description.value,
+        amenities: p ? p.amenities : [], featured: form.featured.checked, agentId: p ? p.agentId : ((Auth.getUser() && Auth.getUser().id) || 1),
+      };
+      if (p) { Re.updateProperty(p.id, payload); UI.notify(t('properties.updated'), 'success'); }
+      else { Re.addProperty(payload); UI.notify(t('properties.created'), 'success'); }
+      UI.closeModal('prop-modal');
+      window.renderPage();
+    }
+
+    function buildTable() {
+      const t = UI.t;
+      return UI.dataTable({
+        id: 'props-table',
+        rows: rows(),
+        pageSize: 8,
+        searchKeys: ['title', 'neighborhood', 'city'],
+        columns: [
+          { key: 'title', header: t('properties.columns.property'), render: (p) => '<div class="flex items-center gap-3"><img src="' + UI.photoUrl(p.slug, 1, 120, 90) + '" alt="" class="h-11 w-14 shrink-0 rounded-lg object-cover"/><div class="min-w-0"><p class="truncate font-medium text-heading">' + p.title + '</p><p class="truncate text-xs text-muted">' + p.neighborhood + ', ' + p.city + '</p></div></div>' },
+          { key: 'type', header: t('properties.columns.type'), render: (p) => '<span class="text-muted">' + t('types.' + p.type) + '</span>' },
+          { key: 'purpose', header: t('properties.columns.purpose'), render: (p) => UI.purposeBadge(p.purpose) },
+          { key: 'price', header: t('properties.columns.price'), render: (p) => '<span class="font-semibold text-heading">' + UI.fmt(p.price) + '</span>' },
+          { key: 'status', header: t('properties.columns.status'), render: (p) => UI.statusBadge(p.status) },
+          { key: 'views', header: t('properties.columns.views'), render: (p) => '<span class="text-muted">' + p.views + '</span>' },
+          { key: null, header: '', sortable: false, render: (p) => '<div class="flex justify-end gap-1"><button type="button" data-edit="' + p.id + '" class="rounded-md p-1.5 text-muted hover:bg-gray-100 hover:text-brand-600 dark:hover:bg-gray-800" aria-label="' + t('common.edit') + '">' + UI.icon('edit', { size: 16 }) + '</button><button type="button" data-del="' + p.id + '" class="rounded-md p-1.5 text-muted hover:bg-error-50 hover:text-error-600 dark:hover:bg-error-500/10" aria-label="' + t('common.delete') + '">' + UI.icon('trash', { size: 16 }) + '</button></div>' },
+        ],
+      });
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const selectCls = 'h-10 rounded-lg border border-themed bg-card-bg px-3 text-sm text-body focus-ring surface-card';
+      const typeOpts = '<option value="">' + t('properties.filters.allTypes') + '</option>' + TYPES.map((tp) => '<option value="' + tp + '"' + (ui.type === tp ? ' selected' : '') + '>' + t('types.' + tp) + '</option>').join('');
+      const statusOpts = '<option value="">' + t('properties.filters.allStatuses') + '</option>' + STATUSES.map((s) => '<option value="' + s + '"' + (ui.status === s ? ' selected' : '') + '>' + t('statuses.' + s) + '</option>').join('');
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('properties.title'), subtitle: t('properties.subtitle'), action: '<button type="button" data-new class="flex h-10 items-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-medium text-white transition hover:bg-brand-600">' + icon('plus', { size: 16 }) + ' ' + t('properties.new') + '</button>' }) +
+        '<div class="mb-4 flex flex-wrap gap-3"><select data-type class="' + selectCls + '">' + typeOpts + '</select><select data-status class="' + selectCls + '">' + statusOpts + '</select></div>' +
+        buildTable() +
+        '<div id="prop-modal-host"></div>';
+
+      UI.renderTable('props-table');
+      wire();
+    };
+
+    function wire() {
+      const page = document.getElementById('page');
+      page.querySelector('[data-new]').addEventListener('click', () => openPropModal(null));
+      page.querySelector('[data-type]').addEventListener('change', (e) => { ui.type = e.target.value; UI.setTableRows('props-table', rows()); });
+      page.querySelector('[data-status]').addEventListener('change', (e) => { ui.status = e.target.value; UI.setTableRows('props-table', rows()); });
+      // Delegated edit/delete (table re-renders, so listen on page).
+      page.addEventListener('click', (e) => {
+        const ed = e.target.closest('[data-edit]');
+        const del = e.target.closest('[data-del]');
+        if (ed) { const p = Re.get().properties.find((x) => x.id === Number(ed.getAttribute('data-edit'))); openPropModal(p); }
+        else if (del) { Re.removeProperty(Number(del.getAttribute('data-del'))); UI.notify(UI.t('properties.removed'), 'success'); UI.setTableRows('props-table', rows()); }
+      });
+    }
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

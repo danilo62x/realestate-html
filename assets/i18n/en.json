@@ -1,0 +1,489 @@
+{
+  "brand": "Imobiliária",
+  "common": {
+    "search": "Search",
+    "noResults": "No results found",
+    "previous": "Previous",
+    "next": "Next",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "viewAll": "View all",
+    "viewDetails": "View details",
+    "close": "Close",
+    "theme": "Theme",
+    "loading": "Loading...",
+    "from": "From",
+    "all": "All",
+    "back": "Back",
+    "perMonth": "/mo"
+  },
+  "nav": {
+    "home": "Home",
+    "listings": "Properties",
+    "favorites": "Favorites",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Sign in",
+    "register": "Sign up",
+    "getStarted": "List a property",
+    "dashboard": "Dashboard"
+  },
+  "appNav": {
+    "main": "Main",
+    "manage": "Management",
+    "account": "Account",
+    "dashboard": "Dashboard",
+    "properties": "My properties",
+    "leads": "Leads",
+    "visits": "Visits",
+    "settings": "Settings",
+    "collapse": "Collapse",
+    "logout": "Log out",
+    "searchPlaceholder": "Search properties, leads...",
+    "notifications": "Notifications",
+    "proTitle": "PRO plan",
+    "proDesc": "Feature your listings and capture more leads",
+    "viewPlans": "View plans"
+  },
+  "notifications": {
+    "newLead": "New lead: {{name}}",
+    "visitConfirmed": "Visit confirmed: {{name}}",
+    "propertySold": "Property sold: {{name}}"
+  },
+  "cookie": {
+    "title": "We use cookies",
+    "desc": "We use cookies to improve your browsing experience.",
+    "policy": "Privacy policy",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "types": {
+    "casa": "House",
+    "apartamento": "Apartment",
+    "comercial": "Commercial",
+    "terreno": "Land"
+  },
+  "purposes": {
+    "venda": "Sale",
+    "aluguel": "Rent",
+    "forSale": "For sale",
+    "forRent": "For rent"
+  },
+  "statuses": {
+    "disponivel": "Available",
+    "reservado": "Reserved",
+    "vendido": "Sold"
+  },
+  "leadStatuses": {
+    "novo": "New",
+    "contatado": "Contacted",
+    "qualificado": "Qualified",
+    "fechado": "Closed",
+    "perdido": "Lost"
+  },
+  "leadSources": {
+    "portal": "Real estate portal",
+    "site": "Own website",
+    "referral": "Referral",
+    "social": "Social media"
+  },
+  "visitStatuses": {
+    "agendada": "Scheduled",
+    "confirmada": "Confirmed",
+    "realizada": "Completed",
+    "cancelada": "Canceled"
+  },
+  "agentRoles": {
+    "luxury": "Luxury specialist",
+    "residential": "Residential properties",
+    "commercial": "Commercial properties",
+    "rentals": "Rentals",
+    "land": "Land and lots"
+  },
+  "amenities": {
+    "pool": "Pool",
+    "gym": "Gym",
+    "garden": "Garden",
+    "balcony": "Balcony",
+    "barbecue": "Barbecue",
+    "furnished": "Furnished",
+    "security": "24h security",
+    "elevator": "Elevator",
+    "petFriendly": "Pet friendly",
+    "playground": "Playground",
+    "concierge": "Concierge",
+    "solar": "Solar power",
+    "acClimate": "Air conditioning",
+    "laundry": "Laundry"
+  },
+  "specs": {
+    "bedrooms": "Bedrooms",
+    "bathrooms": "Bathrooms",
+    "parking": "Parking",
+    "area": "Area",
+    "bedroom": "{{count}} bedroom",
+    "bedroom_plural": "{{count}} bedrooms",
+    "bath": "{{count}} bath",
+    "bath_plural": "{{count}} baths",
+    "park": "{{count}} space",
+    "park_plural": "{{count}} spaces"
+  },
+  "card": {
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "condo": "HOA",
+    "iptu": "Property tax"
+  },
+  "search": {
+    "purpose": "Purpose",
+    "type": "Type",
+    "city": "City or neighborhood",
+    "cityPlaceholder": "e.g. Pinheiros, São Paulo",
+    "priceRange": "Price range",
+    "minPrice": "Min price",
+    "maxPrice": "Max price",
+    "anyPurpose": "Any purpose",
+    "anyType": "Any type",
+    "submit": "Search properties"
+  },
+  "home": {
+    "heroBadge": "1,200+ properties available",
+    "heroTitle": "Find the perfect property for you",
+    "heroSubtitle": "Buy, rent or list properties on the region's largest real estate platform.",
+    "featuredTitle": "Featured properties",
+    "featuredSubtitle": "A selection of the best current opportunities",
+    "categoriesTitle": "Explore by property type",
+    "categoriesSubtitle": "Find exactly what you're looking for",
+    "neighborhoodsTitle": "Popular neighborhoods",
+    "neighborhoodsSubtitle": "The most sought-after addresses",
+    "propertiesIn": "properties",
+    "testimonialsTitle": "What our clients say",
+    "testimonialsSubtitle": "Stories from those who found their ideal home",
+    "ctaTitle": "Want to list your property?",
+    "ctaSubtitle": "Sign up for free and reach thousands of buyers and renters.",
+    "ctaButton": "List now",
+    "statsProperties": "Active listings",
+    "statsClients": "Clients served",
+    "statsAgents": "Agents",
+    "statsNeighborhoods": "Neighborhoods"
+  },
+  "testimonials": {
+    "t1": "I found my apartment in a week. Impeccable service from start to finish!",
+    "t1Name": "Juliana Reis",
+    "t1Role": "Buyer",
+    "t2": "I sold my property above the expected value. The agents are extremely professional.",
+    "t2Name": "Paulo Henrique",
+    "t2Role": "Seller",
+    "t3": "Fast and transparent rental process. I recommend it to everyone.",
+    "t3Name": "Sofia Albuquerque",
+    "t3Role": "Renter"
+  },
+  "listings": {
+    "title": "Properties for sale and rent",
+    "resultsCount": "{{count}} property found",
+    "resultsCount_plural": "{{count}} properties found",
+    "filters": "Filters",
+    "clearFilters": "Clear filters",
+    "sortBy": "Sort by",
+    "gridView": "Grid",
+    "mapView": "Map",
+    "empty": "No properties match the selected filters.",
+    "any": "Any"
+  },
+  "sort": {
+    "relevance": "Relevance",
+    "priceAsc": "Lowest price",
+    "priceDesc": "Highest price",
+    "areaDesc": "Largest area",
+    "recent": "Most recent"
+  },
+  "filterLabels": {
+    "purpose": "Purpose",
+    "type": "Property type",
+    "price": "Price",
+    "bedrooms": "Bedrooms (min.)",
+    "bathrooms": "Bathrooms (min.)",
+    "parking": "Parking (min.)",
+    "area": "Min area (m²)",
+    "neighborhood": "Neighborhood"
+  },
+  "detail": {
+    "ref": "Reference",
+    "overview": "Overview",
+    "description": "Description",
+    "amenities": "Amenities",
+    "location": "Location",
+    "similar": "Similar properties",
+    "scheduleVisit": "Schedule a visit",
+    "interested": "I'm interested",
+    "share": "Share",
+    "agent": "Listing agent",
+    "callAgent": "Call",
+    "emailAgent": "Email",
+    "viewGallery": "View gallery",
+    "notFound": "Property not found",
+    "notFoundDesc": "The property you're looking for is no longer available.",
+    "backToListings": "Back to properties",
+    "perMonth": "per month"
+  },
+  "contactForm": {
+    "title": "Contact the agent",
+    "subtitle": "Fill in your details and we'll get in touch.",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "messageDefault": "I'm interested in this property and would like more information.",
+    "send": "Send message",
+    "schedule": "Request a visit",
+    "preferredDate": "Preferred date",
+    "success": "Message sent! We'll be in touch soon.",
+    "errors": {
+      "name": "Enter your name",
+      "email": "Enter a valid email",
+      "phone": "Enter your phone"
+    }
+  },
+  "favorites": {
+    "title": "My favorites",
+    "subtitle": "Properties you saved",
+    "empty": "You haven't saved any properties yet.",
+    "emptyDesc": "Tap the heart on a property to save it here.",
+    "browse": "Browse properties",
+    "clear": "Clear all"
+  },
+  "about": {
+    "title": "About Imobiliária",
+    "subtitle": "Connecting people to their homes since 2010.",
+    "missionTitle": "Our mission",
+    "missionText": "To make buying, selling and renting property simple, transparent and safe for everyone.",
+    "valuesTitle": "Our values",
+    "value1Title": "Transparency",
+    "value1Text": "Clear information at every step of the deal.",
+    "value2Title": "Service",
+    "value2Text": "Agents dedicated to understanding what you need.",
+    "value3Title": "Trust",
+    "value3Text": "Over a decade making real estate dreams come true.",
+    "teamTitle": "Our agents",
+    "teamSubtitle": "Professionals ready to help you",
+    "statsYears": "Years in the market",
+    "statsDeals": "Closed deals",
+    "statsAgents": "Agents",
+    "statsCities": "Cities served"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "We're here to answer your questions.",
+    "formTitle": "Send a message",
+    "infoTitle": "Contact information",
+    "address": "Address",
+    "addressValue": "Av. Paulista, 1000 — São Paulo, SP",
+    "phone": "Phone",
+    "phoneValue": "+55 11 4000-1000",
+    "email": "Email",
+    "emailValue": "contato@imobiliaria.com",
+    "hours": "Business hours",
+    "hoursValue": "Mon to Fri, 9am to 6pm"
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Access the agent dashboard",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Start listing and managing your properties",
+    "forgotTitle": "Reset password",
+    "forgotSubtitle": "We'll send you a link to reset your password",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "loginCta": "Sign in",
+    "registerCta": "Sign up",
+    "loggingIn": "Signing in...",
+    "sendLink": "Send link",
+    "sending": "Sending...",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "backToLogin": "Back to login",
+    "loginError": "Couldn't sign in. Check your details.",
+    "loginSuccess": "Signed in successfully!",
+    "registerSuccess": "Account created successfully!",
+    "resetSent": "If the email exists, you'll receive a recovery link.",
+    "demoTitle": "Demo account",
+    "demoHint": "Any email and password also work."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hi, {{name}}! Here's your portfolio summary.",
+    "kpis": {
+      "activeProperties": "Active properties",
+      "newLeads": "New leads",
+      "scheduledVisits": "Scheduled visits",
+      "totalViews": "Views"
+    },
+    "byTypeTitle": "Properties by type",
+    "byStatusTitle": "Properties by status",
+    "trendTitle": "Visits and leads over time",
+    "recentLeads": "Recent leads",
+    "upcomingVisits": "Upcoming visits",
+    "featuredProperties": "Featured properties",
+    "noLeads": "No recent leads.",
+    "noVisits": "No scheduled visits.",
+    "legendVisits": "Visits",
+    "legendLeads": "Leads",
+    "viewsLabel": "views"
+  },
+  "properties": {
+    "title": "My properties",
+    "subtitle": "Manage your property portfolio",
+    "new": "New property",
+    "newTitle": "Add property",
+    "editTitle": "Edit property",
+    "columns": {
+      "property": "Property",
+      "type": "Type",
+      "purpose": "Purpose",
+      "price": "Price",
+      "status": "Status",
+      "views": "Views",
+      "actions": "Actions"
+    },
+    "fields": {
+      "title": "Listing title",
+      "type": "Type",
+      "purpose": "Purpose",
+      "status": "Status",
+      "price": "Price",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "parking": "Parking",
+      "area": "Area (m²)",
+      "neighborhood": "Neighborhood",
+      "city": "City",
+      "address": "Address",
+      "description": "Description",
+      "featured": "Featured property",
+      "photos": "Photos"
+    },
+    "uploadPhotos": "Drag photos or click to upload",
+    "uploadHint": "Mock — photos are generated automatically",
+    "filters": {
+      "allTypes": "All types",
+      "allPurposes": "All purposes",
+      "allStatuses": "All statuses"
+    },
+    "created": "Property added!",
+    "updated": "Property updated!",
+    "removed": "Property removed.",
+    "errors": {
+      "title": "Enter the title",
+      "price": "Enter a valid price"
+    }
+  },
+  "leads": {
+    "title": "Leads",
+    "subtitle": "Track and qualify your contacts",
+    "columns": {
+      "name": "Lead",
+      "property": "Property of interest",
+      "source": "Source",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "filters": {
+      "allStatuses": "All statuses",
+      "allSources": "All sources"
+    },
+    "drawer": {
+      "title": "Lead details",
+      "contact": "Contact",
+      "interest": "Property of interest",
+      "message": "Message",
+      "changeStatus": "Change status",
+      "noProperty": "General inquiry",
+      "scheduleVisit": "Schedule a visit"
+    },
+    "statusUpdated": "Lead status updated.",
+    "removed": "Lead removed."
+  },
+  "visits": {
+    "title": "Visits",
+    "subtitle": "Your visit schedule",
+    "listView": "List",
+    "calendarView": "Calendar",
+    "upcoming": "Upcoming visits",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "withLead": "with {{name}}",
+    "at": "at {{time}}",
+    "empty": "No visits on this date.",
+    "confirmed": "Visit confirmed!",
+    "canceled": "Visit canceled.",
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile and preferences",
+    "tabs": {
+      "profile": "Profile",
+      "account": "Account",
+      "team": "Team",
+      "notifications": "Notifications"
+    },
+    "profile": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "creci": "License",
+      "phone": "Phone",
+      "changePhoto": "Change photo",
+      "save": "Save changes",
+      "saved": "Profile updated!"
+    },
+    "account": {
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm password",
+      "update": "Update password",
+      "updated": "Password updated!",
+      "dangerTitle": "Danger zone",
+      "dangerDesc": "Deleting your account is permanent and cannot be undone.",
+      "deleteAccount": "Delete account"
+    },
+    "team": {
+      "admin": "Administrator",
+      "member": "Agent",
+      "invite": "Invite agent"
+    },
+    "notifications": {
+      "email": "Email notifications",
+      "emailDesc": "Get new lead alerts by email",
+      "push": "Push notifications",
+      "pushDesc": "Real-time alerts in your browser",
+      "leads": "New leads",
+      "leadsDesc": "Be notified when a lead comes in",
+      "visits": "Visit reminders",
+      "visitsDesc": "Alerts before scheduled visits",
+      "saved": "Preferences saved!"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "The page you're looking for doesn't exist or has been moved.",
+    "home": "Back to home",
+    "dashboard": "Go to dashboard"
+  },
+  "footer": {
+    "tagline": "The real estate platform that connects you to the ideal property.",
+    "explore": "Explore",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "rights": "All rights reserved."
+  }
+}

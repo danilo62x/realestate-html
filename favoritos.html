@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Imobiliária — Imóveis &amp; Corretor</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/re.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const slugs = Re.favoriteSlugs();
+      const saved = Re.get().properties.filter((p) => slugs.includes(p.slug));
+
+      const header =
+        '<div class="flex items-end justify-between"><div><h1 class="text-2xl font-bold text-heading sm:text-3xl">' + t('favorites.title') + '</h1><p class="mt-1 text-sm text-muted">' + t('favorites.subtitle') + '</p></div>' +
+        (saved.length > 0 ? '<button type="button" data-clear class="flex items-center gap-2 rounded-lg border border-themed px-4 py-2 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + icon('trash', { size: 16 }) + ' ' + t('favorites.clear') + '</button>' : '') +
+        '</div>';
+
+      const body = saved.length === 0
+        ? '<div class="mt-8">' + UI.emptyState({ icon: 'heart', title: t('favorites.empty'), description: t('favorites.emptyDesc'), action: '<a href="imoveis.html" class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600">' + t('favorites.browse') + '</a>' }) + '</div>'
+        : '<div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">' + saved.map((p) => UI.propertyCard(p)).join('') + '</div>';
+
+      document.getElementById('tx-main').innerHTML = '<div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">' + header + body + '</div>';
+
+      const clear = document.querySelector('[data-clear]');
+      if (clear) clear.addEventListener('click', () => { Re.clearFavorites(); Layout.updateNavbar(); window.renderPage(); });
+    };
+
+    window.onFavoriteChange = function () { Layout.updateNavbar(); window.renderPage(); };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>
