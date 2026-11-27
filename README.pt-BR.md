@@ -6,8 +6,6 @@
 
 Template imobiliário em HTML puro, sem framework e sem etapa de build para rodar. Tem um portal público de imóveis com busca, filtros, página do imóvel e lista de favoritos, além de uma área do corretor para gerenciar anúncios, leads e visitas. O comportamento são módulos JavaScript sem framework em `assets/js/`, o estado fica no `localStorage` e o build do Tailwind CSS v4 já está versionado, então basta servir a pasta.
 
-Demonstração ao vivo: https://template.dev.br/preview/realestate-html/
-
 ## Páginas incluídas
 
 15 arquivos HTML na raiz do repositório:
@@ -99,11 +97,14 @@ Três idiomas ficam em `assets/i18n/`. O `assets/js/i18n.js` busca o dicionário
 
 ## O mesmo sistema em outras stacks
 
-O mesmo sistema imobiliário existe em cinco stacks, todas com as mesmas telas e a mesma identidade visual. Esta versão em HTML estático é a gratuita; as versões React, Vue 3, Angular e Laravel são pagas, em https://template.dev.br
+Este template também existe em outras 4 tecnologias, com as mesmas telas e a mesma identidade visual. Todas são gratuitas:
 
-## Apoie o projeto
+- React 19: https://github.com/danilo62x/realestate-react
+- Vue 3: https://github.com/danilo62x/realestate-vue3
+- Angular 19: https://github.com/danilo62x/realestate-angular
+- Laravel 11: https://github.com/danilo62x/realestate-laravel
 
-Este template é gratuito e licenciado sob MIT. Se ele te poupar tempo, você pode apoiar o trabalho com uma doação em https://template.dev.br/doar?template=realestate-html
+Mais templates gratuitos (painéis admin, sistemas por segmento e apps Flutter): https://github.com/danilo62x?tab=repositories
 
 ## Licença
 
